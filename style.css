@@ -1,0 +1,421 @@
+:root {
+    /* Cores Pastel (Soft Pop) */
+    --cor-rosa-pastel: #ff93a5; 
+    --cor-azul-pastel: #96efff; 
+    --cor-amarelo-pastel: #FFFACD; 
+    --cor-destaque-cta: #FF8BA6; /* Rosa vibrante para botões */
+    --cor-pastel-pastel: #FF1A4F
+    
+    /* Cores Neutras */
+    --cor-texto-escuro: #1a1a1a;
+    --cor-fundo-claro: #FFFFFF;
+    --cor-fundo-suave: #F5F5F5;
+    
+    --fonte-principal: 'Arial', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ------------------ CORPO E IMAGEM DE FUNDO COM OVERLAY ------------------ */
+
+body {
+    font-family: var(--fonte-principal);
+    margin: 0;
+    padding: 0;
+    color: var(--cor-texto-escuro);
+
+    /* Propriedades da imagem de fundo */
+    background-image: url('../img/fundo.jpg'); 
+    background-size: cover; 
+    background-position: center center; 
+    background-attachment: fixed; 
+    position: relative; /* Essencial para posicionar o ::before */
+}
+
+/* Camada de Overlay (Transparência) */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Cor branca com 30% de opacidade */
+    background-color: rgba(255, 255, 255, 0.301); 
+    z-index: -1; /* Fica atrás do conteúdo */
+}
+
+/* ------------------ CABEÇALHO ------------------ */
+
+/* 1. Logo (Imagem) */
+.logo {
+    font-family: var(--fonte-principal); 
+    font-size: 1em; 
+    font-weight: normal; 
+    position: relative;
+    z-index: 11;
+}
+.logo img {
+    max-height: 130px; 
+    width: auto; 
+    display: block;
+}
+
+/* Bloco .cabecalho */
+.cabecalho {
+    /* MUDANÇA: Degradê de Rosa Pastel para Azul Pastel */
+    background-image: linear-gradient(to right, var(--cor-rosa-pastel), var(--cor-azul-pastel));
+    
+    /* REMOVIDO: A antiga background-color: transparent; */
+    
+    /* Mantenha a sombra para dar um efeito de "flutuação" */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); 
+    
+    padding: 15px 5%; 
+    position: relative; 
+    z-index: 10; 
+}
+
+.cabecalho nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+}
+
+.menu-principal li a {
+    text-decoration: none;
+    border-radius: 20px; 
+    transition: all 0.3s ease;     
+}
+
+.menu-principal li a:hover {
+    background-color: var(--cor-rosa-pastel);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+    color: var(--cor-texto-escuro); 
+}
+
+/* ------------------ DIVISÓRIA DE NUVENS ------------------ */
+
+.divisor-nuvens {
+    width: 100%;
+    height: 40px; 
+    
+    /* Mantém transparente para que o degradê do cabeçalho não passe */
+   
+    background-image: url('../img/nuvem.png');  
+    background-repeat: repeat-x;
+    background-size: 50px 40px; 
+    background-position: bottom; 
+    
+    /* DEFINIDO COMO 0 PARA GRUDAR NO CONTEÚDO PRINCIPAL (CONEXÃO) */
+    margin-bottom: 0px; 
+
+}
+
+
+/* ------------------ LAYOUT CARDÁPIO (Página index.html) ------------------ */
+
+.conteudo-principal {
+    /* 1. Fundo Branco para a Legibilidade e o Efeito */
+    background-color: transparent; 
+    
+    /* 2. Sombra Interna (INSET) para simular o "derretimento" da cor rosa */
+    /* Valores: Vertical (50px), Desfoque (30px), Cor (Rosa Pastel), Sombra Interna */
+    box-shadow: inset 0 50px 30px -30px var(--cor-rosa-pastel);
+    
+    margin-top: 0; 
+    padding: 20px 5%;
+    padding-top: 40px; 
+}
+
+.cardapio-home {
+    width: 100%; 
+    padding: 20px 0; 
+}
+
+.slogan-cardapio {
+    text-align: center;
+    color: var(--cor-destaque-cta);
+    font-style: italic;
+    font-size: 1.1em;
+}
+
+.produtos-grid {
+    display: grid;
+    /* FORÇA AS 3 COLUNAS EM TELAS GRANDES */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.produto-item {
+    background-color: var(--cor-fundo-claro);
+    border: 1px solid var(--cor-rosa-pastel);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.produto-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.preco {
+    display: block;
+    font-size: 1.4em;
+    color: var(--cor-destaque-cta);
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.btn-adicionar, .botao-cta {
+    background-color: var(--cor-destaque-cta); 
+    color: var(--cor-fundo-claro);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    text-decoration: none;
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.btn-adicionar:hover, .botao-cta:hover {
+    background-color: #d1758c; /* Tom mais escuro do CTA */
+}
+
+.botao-cta:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+
+/* ------------------ PÁGINA CARRINHO (carrinho.html) ------------------ */
+
+.conteudo-principal-carrinho {
+    /* 1. Fundo Branco para o Efeito */
+    background-color: var(--cor-fundo-claro); 
+    
+    /* 2. Sombra Interna para simular o "derretimento" */
+    box-shadow: inset 0 50px 30px -30px var(--cor-rosa-pastel);
+    
+    margin-top: 0; 
+    padding: 40px 5%;
+    padding-top: 40px; 
+}
+/* ------------------ ÍCONE DO CARRINHO (NOVO) ------------------ */
+.icone-carrinho {
+    /* Define um tamanho adequado para um ícone no menu */
+    max-height: 50px; 
+    width: auto;
+    /* Ajusta a margem para que o ícone fique alinhado com o texto */
+    vertical-align: middle; 
+}
+/* ------------------ LAYOUT DO MENU E CARRINHO ------------------ */
+
+.menu-principal {
+    list-style: none; /* Remove bolinhas */
+    margin: 0;
+    padding: 0;
+    
+    /* Ativa o Flexbox para alinhar todos os <li> horizontalmente */
+    display: flex;
+    align-items: center; /* Centraliza verticalmente */
+    gap: 15px; /* Espaçamento entre Cardápio, Contatos e Carrinho */
+    
+    /* Permite que o Flexbox use o espaço total */
+    width: auto;
+}
+/* ------------------ TÍTULO DO CARDÁPIO (DESTAQUE) ------------------ */
+
+.cardapio-home h2 {
+    /* Fundo e Bordas */
+    background-color: var(--cor-rosa-pastel); /* Fundo Rosa Suave */
+    border-radius: 40px; /* Borda Arredondada */
+    
+    /* Centralização e Espaçamento */
+    text-align: center; /* Centraliza o texto */
+    padding: 10px 20px; /* Adiciona espaço interno */
+    margin-bottom: 30px; /* Espaço abaixo do título */
+    
+    /* Tamanho e Estilo do Texto */
+    font-size: 1.8em; /* Aumenta o tamanho da fonte */
+    color: var(--cor-texto-escuro); /* Cor do texto */
+    
+    /* Centraliza o próprio bloco h2 na página */
+    display: table; /* Faz com que a largura do bloco se ajuste ao conteúdo */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Bloco .lista-carrinho-detalhes li */
+.lista-carrinho-detalhes li {
+    /* Mantém a organização em linha */
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Centraliza o texto verticalmente */
+    
+    /* Espaçamento maior para organizar */
+    padding: 15px 0; 
+    
+    /* Linha mais grossa para separação visual */
+    border-bottom: 2px solid var(--cor-azul-pastel); 
+    font-size: 1.1em;
+    
+    /* Adiciona uma sombra suave para elevar visualmente cada item (OPCIONAL) */
+    /* box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); */
+}
+/* Título do Carrinho (Ajuste o H2 se necessário, ou adicione um novo bloco) */
+.carrinho-detalhes h2 {
+    color: var(--cor-destaque-cta); /* Usa o rosa vibrante para o título */
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+/* Bloco .resumo-checkout */
+.resumo-checkout {
+    margin-top: 30px;
+    padding-top: 20px;
+    /* Destaque a área do resumo com uma borda dupla */
+    border-top: 5px double var(--cor-rosa-pastel); 
+    text-align: right;
+    
+    /* Adiciona um pequeno padding lateral para respiro */
+    padding-right: 10px;
+}
+/* Bloco .total-final */
+.total-final {
+    font-size: 1.8em; /* Aumenta ainda mais a fonte */
+    font-weight: 900; /* Mais negrito */
+    color: var(--cor-destaque-cta); /* Rosa vibrante */
+    /* Adiciona uma linha de fundo para separação */
+    border-bottom: 3px solid var(--cor-destaque-cta); 
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+/* Bloco de botões de ação (Finalizar e Continuar Comprando) */
+.resumo-checkout .botao-cta {
+    /* Garante que os botões fiquem alinhados à direita */
+    display: inline-block;
+    width: auto;
+    margin-top: 15px;
+    margin-left: 10px; /* Espaçamento entre os botões */
+    
+    /* Adiciona padding interno para ficarem maiores */
+    padding: 12px 25px; 
+}
+
+.slogan-cabecalho {
+    /* Aplica a fonte Pacifico ao slogan */
+    font-family: 'Pacifico', cursive; 
+    
+    /* Mantenha o estilo Soft Pop */
+    font-size: 1.7em;
+    font-style: normal; /* Define como normal, pois a Pacifico já é cursiva */
+    color: #f5eeae
+}
+/* ------------------ TÍTULO DO CARDÁPIO E CARRINHO (DESTAQUE) ------------------ */
+
+.cardapio-home h2, 
+.carrinho-detalhes h2 { /* ADICIONADO: Aplica o mesmo estilo ao h2 dentro da seção do carrinho */
+    /* Fundo e Bordas */
+    background-color: var(--cor-rosa-pastel); /* Fundo Rosa Suave */
+    border-radius: 30px; /* Borda Arredondada */
+    
+    /* Centralização e Espaçamento */
+    text-align: center; /* Centraliza o texto */
+    padding: 10px 20px; /* Adiciona espaço interno */
+    margin-bottom: 30px; /* Espaço abaixo do título */
+    
+    /* Tamanho e Estilo do Texto */
+    font-size: 1.8em; /* Aumenta o tamanho da fonte */
+    color: var(--cor-texto-escuro); /* Cor do texto */
+    
+    /* Centraliza o próprio bloco h2 na página */
+    display: table; /* Faz com que a largura do bloco se ajuste ao conteúdo */
+    margin-left: auto;
+    margin-right: auto;
+}
+/* ------------------ RODAPÉ ------------------ */
+
+.rodape {
+ text-align: center; 
+ background-color: var(--cor-rosa-pastel);
+ padding: 15px 0;
+color: var(--cor-texto-escuro);
+font-size: 0.9em;
+width: 100%;
+}
+
+/* ------------------------------------------------------------- */
+/* ------------------ MEDIA QUERIES (RESPONSIVIDADE) ------------------ */
+/* ------------------------------------------------------------- */
+
+/* Ajustes para Tablets e Telas Menores (max-width: 992px) */
+@media (max-width: 992px) {
+    /* Menu Principal: Empilhamento vertical e centralização */
+    .cabecalho nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .menu-principal {
+        justify-content: center;
+    }
+    
+    /* Cardápio: De 3 para 2 colunas */
+    .produtos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px; 
+    }
+
+    /* Contato: De 2 colunas para empilhamento vertical */
+    .contato-grid {
+        grid-template-columns: 1fr; /* Apenas 1 coluna */
+        gap: 30px;
+        margin: 0 5%; /* Mantém a margem lateral */
+    }
+}
+
+
+/* Ajustes para Celulares (max-width: 600px) */
+@media (max-width: 600px) {
+    /* Logo: Reduz o tamanho da logo no cabeçalho */
+    .logo img {
+        max-height: 100px; 
+    }
+
+    /* Menu Principal: Aumenta o espaçamento entre os botões */
+    .menu-principal {
+        gap: 10px;
+    }
+    .menu-principal li a {
+        padding: 8px 12px;
+        font-size: 0.9em;
+    }
+
+    /* Cardápio: De 2 para 1 coluna (empilhamento total) */
+    .produtos-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    /* Botões do Carrinho: Força os botões de checkout a ficarem em coluna */
+    .resumo-checkout .botao-cta {
+        display: block; 
+        width: 100%;
+        margin-left: 0;
+        margin-bottom: 10px;
+    }
+}

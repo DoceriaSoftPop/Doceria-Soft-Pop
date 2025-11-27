@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soft Pop | Seu Cardápio Delivery</title>
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="cabecalho">
+    <nav class="nav-centralizada"> 
+        
+        <div class="nav-esquerdo">
+            <p class="slogan-cabecalho">O docinho que<BR>colore o seu dia!</p> 
+        </div>
+
+        <div class="nav-central"> 
+            <h1 class="logo">
+                <img src="img/logo.png" alt="Logo Soft Pop Doceria">
+            </h1>
+        </div>
+        
+        <ul class="menu-principal">
+            <li><a href="index.html">
+                <img src="img/menu.png" alt="Carrinho de Compras" class="icone-carrinho"></li>
+            <li class="item-carrinho">
+                <a href="carrinho.html" title="Ver Meu Pedido">
+                    <img src="img/carrinho.png" alt="Carrinho de Compras" class="icone-carrinho">
+                </a>
+            </li>
+        </ul>
+        
+    </nav>
+</header>
+    
+    <div class="divisor-nuvens"></div>
+    <main class="conteudo-principal">
+        <section id="cardapio-secao" class="cardapio-home">
+            <h2>Nosso Cardápio Artesanal 🧁</h2>
+            
+            <div class="produtos-grid">
+                <article class="produto-item">
+                    <img src="img/palhaitaliana.jpg" alt="Palha Italiana">
+                    <h3>Palha Italiana</h3>
+                    <p>O clássico com biscoito triturado e brigadeiro cremoso. Irresistível!</p>
+                    <span class="preco">R$ 3,00</span>
+                    <button class="btn-adicionar" data-produto="Palha Italiana" data-preco="3.00">Adicionar ao carrinho</button>
+                </article>
+
+                <article class="produto-item">
+                    <img src="img/brownie.jpg" alt="BrowniE">
+                    <h3>Brownie</h3>
+                    <p>Crocante por fora, cremoso por dentro. É a perfeição em cada mordida.</p>
+                    <span class="preco">R$ 6,00</span>
+                    <button class="btn-adicionar" data-produto="Brownie" data-preco="6.00">Adicionar ao carrinho</button>
+                </article>
+
+                <article class="produto-item">
+                    <img src="img/docinho.jpg" alt="Brigadeiro de Ninho com Oreo">
+                    <h3>Brigadeiro de Ninho com Oreo</h3>
+                    <p>Seu desejo de Ninho encontra a magia de Oreo. Inesquecível.</p>
+                    <span class="preco">R$ 1,50</span>
+                    <button class="btn-adicionar" data-produto="Brigadeiro Oreo" data-preco="1.50">Adicionar ao carrinho</button>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <p>&copy; 2025 Soft Pop Doceria</p>
+    </footer>
+
+    <script src="js/carrinho.js"></script>
+</body>
+</html>

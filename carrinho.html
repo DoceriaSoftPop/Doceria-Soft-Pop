@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soft Pop | Seu Carrinho</title>
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="cabecalho">
+    <nav class="nav-centralizada"> 
+        
+        <div class="nav-esquerdo">
+            <p class="slogan-cabecalho">O docinho que<BR>colore o seu dia!</p> 
+        </div>
+
+        <div class="nav-central"> 
+            <h1 class="logo">
+                <img src="img/logo.png" alt="Logo Soft Pop Doceria">
+            </h1>
+        </div>
+        
+        <ul class="menu-principal">
+            <li><a href="index.html">
+                <img src="img/menu.png" alt="Carrinho de Compras" class="icone-carrinho"></li>
+            <li class="item-carrinho">
+                <a href="carrinho.html" title="Ver Meu Pedido">
+                    <img src="img/carrinho.png" alt="Carrinho de Compras" class="icone-carrinho">
+                </a>
+            </li>
+        </ul>
+        
+    </nav>
+</header>
+
+    <div class="divisor-nuvens"></div>
+    <main class="conteudo-principal-carrinho">
+        <section class="carrinho-detalhes">
+            <h2>Seu Carrinho de Compras 🛍️</h2>
+            <ul id="lista-carrinho" class="lista-carrinho-detalhes">
+                </ul>
+            
+            <div class="resumo-checkout">
+                <h3>Resumo do Pedido</h3>
+                <p>Subtotal: <span id="total-carrinho">R$ 0,00</span></p>
+                <p>Taxa de Entrega: <span id="taxa-entrega">R$ 5,00</p>
+                <hr>
+                <p class="total-final">Total Geral: <span id="total-geral">R$ 0,00</span></p>
+                
+                <button id="btn-finalizar" class="botao-cta">Finalizar Pedido</button>
+                <a href="index.html" class="botao-cta botao-secundario">Continuar Comprando</a>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="rodape">
+        <p>&copy; 2025 Soft Pop Doceria.</p>
+    </footer>
+
+    <script src="js/carrinho.js"></script>
+</body>
+</html>
